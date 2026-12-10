@@ -8,10 +8,22 @@
   /* 1. Mobile Navigation Drawer & Dropdowns */
   const navToggle = document.querySelector('[data-nav-toggle]');
   const primaryNav = document.querySelector('[data-primary-nav]');
+  const closeDrawer = () => {
+    if (!primaryNav || !navToggle) return;
+    primaryNav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
   if (navToggle && primaryNav) {
     navToggle.addEventListener('click', () => {
       const isOpen = primaryNav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    primaryNav.querySelectorAll('a[href]:not([data-dropdown-trigger])').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
     });
   }
 

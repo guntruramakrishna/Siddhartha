@@ -77,7 +77,7 @@ body {
   color: var(--ink);
   background: var(--pearl);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -1648,8 +1648,10 @@ ul, ol {
 
 .lightbox-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   padding: 0.85rem 1.25rem;
   color: #fff;
 }
@@ -1815,30 +1817,42 @@ ul, ol {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1140px) {
+  .site-header {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
 
   .primary-nav {
-    position: fixed;
-    top: 82px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
-    bottom: 0;
+    height: calc(100vh - 82px);
+    height: calc(100dvh - 82px);
     background: var(--surface);
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    padding: 1.25rem;
+    padding: 1.15rem var(--gutter) 2rem;
     overflow-y: auto;
     border-top: 1px solid var(--border);
-    transform: translateX(100%);
-    transition: transform var(--transition);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
     z-index: 999;
   }
 
   .primary-nav.is-open {
-    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   .nav-list {
@@ -1850,7 +1864,8 @@ ul, ol {
   .nav-link {
     width: 100%;
     justify-content: space-between;
-    padding: 0.75rem 0.9rem;
+    padding: 0.78rem 1rem;
+    border-radius: var(--radius-sm);
   }
 
   .nav-dropdown {
@@ -1903,23 +1918,162 @@ ul, ol {
     display: none;
   }
 
+  .header-inner {
+    min-height: 68px;
+    gap: 0.65rem;
+  }
+
+  .primary-nav {
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
+  }
+
+  .brand-lockup {
+    flex: 1;
+    min-width: 0;
+    gap: 0.65rem;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
   .brand-crest {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
   }
 
   .brand-crest img {
-    top: -8px;
-    height: 58px;
+    top: -7px;
+    height: 54px;
   }
 
   .brand-name {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
     white-space: normal;
+  }
+
+  .brand-sub {
+    font-size: 0.64rem;
+    white-space: normal;
+    letter-spacing: 0.03em;
+  }
+
+  .icon-btn[data-search-open] {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+
+  .icon-btn[data-search-open] span {
+    display: none;
+  }
+
+  .nav-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-dynamic {
+    padding: 2.25rem 0 2.75rem;
+  }
+
+  .hero-pill {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.85rem, 7.5vw, 2.45rem);
+  }
+
+  .hero-sublead {
+    font-size: 0.96rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-actions {
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
   }
 
   .hero-stats-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1rem;
+  }
+
+  .hero-stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .stage-overlay {
+    padding: 1.75rem 0.95rem 0.85rem;
+  }
+
+  .stage-overlay strong {
+    font-size: 0.98rem;
+  }
+
+  .stage-overlay span {
+    font-size: 0.75rem;
+  }
+
+  .stage-thumbs {
+    gap: 0.35rem;
+  }
+
+  .section,
+  .principles-band,
+  .section-prestige {
+    padding: 2.75rem 0;
+  }
+
+  .page-banner {
+    padding: 2rem 0;
+  }
+
+  .page-banner h1 {
+    font-size: 1.85rem;
+  }
+
+  .showcase-tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .showcase-tab-btn {
+    justify-content: center;
+    text-align: center;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .showcase-panel {
+    padding: 1.15rem;
+    gap: 1.25rem;
+  }
+
+  .showcase-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    padding: 0.85rem;
+  }
+
+  .filter-bar > div {
+    width: 100%;
+  }
+
+  .search-input-inline {
+    width: 100%;
+    min-width: 0;
   }
 
   .bento-grid,
@@ -1933,5 +2087,33 @@ ul, ol {
 
   .faculty-grid {
     grid-template-columns: 1fr;
+  }
+
+  .faculty-card {
+    grid-template-columns: 82px 1fr;
+    gap: 0.85rem;
+    padding: 0.95rem;
+  }
+
+  .faculty-photo {
+    width: 82px;
+    height: 102px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  .card,
+  .disclosure-block,
+  .profile-card {
+    padding: 1.2rem;
   }
 }
