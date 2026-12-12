@@ -208,29 +208,110 @@
   /* 7. Gallery & Documents Lightbox */
   const lightboxModal = document.querySelector('[data-lightbox-modal]');
   const galleryTriggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+
+  galleryTriggers.forEach((trigger) => {
+    const thumbImg = trigger.querySelector('img');
+    if (!thumbImg) return;
+    const markLoaded = () => trigger.classList.add('is-loaded');
+    if (thumbImg.complete && thumbImg.naturalWidth > 0) {
+      markLoaded();
+    } else {
+      thumbImg.addEventListener('load', markLoaded, { once: true });
+      thumbImg.addEventListener('error', markLoaded, { once: true });
+    }
+  });
+
   if (lightboxModal && galleryTriggers.length) {
+    const lbStage = lightboxModal.querySelector('.lightbox-stage');
     const lbImg = lightboxModal.querySelector('[data-lightbox-img]');
     const lbCaption = lightboxModal.querySelector('[data-lightbox-caption]');
     const lbCounter = lightboxModal.querySelector('[data-lightbox-counter]');
     let lbIndex = 0;
+    let loadToken = 0;
+
+    const supportsWebp = (() => {
+      try {
+        const canvas = document.createElement('canvas');
+        return canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+      } catch (_) {
+        return false;
+      }
+    })();
+
+    const resolveFullSrc = (item) => {
+      if (!item) return '';
+      return (supportsWebp && item.dataset.lightboxWebp) || item.dataset.lightboxSrc || '';
+    };
+
+    const preloadCache = new Set();
+    const preloadSrc = (src) => {
+      if (!src || preloadCache.has(src)) return;
+      preloadCache.add(src);
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    };
+
+    const preloadAt = (idx) => {
+      const target = galleryTriggers[(idx + galleryTriggers.length) % galleryTriggers.length];
+      preloadSrc(resolveFullSrc(target));
+    };
 
     const openLightbox = (idx) => {
       lbIndex = (idx + galleryTriggers.length) % galleryTriggers.length;
       const item = galleryTriggers[lbIndex];
-      lbImg.src = item.dataset.lightboxSrc;
+      const fullSrc = resolveFullSrc(item);
+      const thumbImg = item.querySelector('img');
+      const previewSrc = thumbImg?.currentSrc || thumbImg?.src || '';
+      const token = ++loadToken;
+
+      lbImg.decoding = 'async';
       lbImg.alt = item.dataset.lightboxTitle || 'Campus photograph';
       lbCaption.textContent = item.dataset.lightboxTitle || 'Campus Photo';
       lbCounter.textContent = `${lbIndex + 1} / ${galleryTriggers.length}`;
+
       lightboxModal.classList.add('is-open');
       document.body.style.overflow = 'hidden';
+
+      if (preloadCache.has(fullSrc)) {
+        lbStage?.classList.remove('is-loading');
+        lbImg.src = fullSrc;
+      } else {
+        if (previewSrc) lbImg.src = previewSrc;
+        lbStage?.classList.add('is-loading');
+
+        const loader = new Image();
+        loader.decoding = 'async';
+        loader.onload = () => {
+          preloadCache.add(fullSrc);
+          if (token !== loadToken) return;
+          lbImg.src = fullSrc;
+          lbStage?.classList.remove('is-loading');
+        };
+        loader.onerror = () => {
+          if (token !== loadToken) return;
+          const fallback = item.dataset.lightboxSrc || fullSrc;
+          if (lbImg.src !== fallback) lbImg.src = fallback;
+          lbStage?.classList.remove('is-loading');
+        };
+        loader.src = fullSrc;
+      }
+
+      preloadAt(lbIndex + 1);
+      preloadAt(lbIndex - 1);
     };
 
     const closeLightbox = () => {
+      loadToken++;
+      lbStage?.classList.remove('is-loading');
       lightboxModal.classList.remove('is-open');
       document.body.style.overflow = '';
     };
 
     galleryTriggers.forEach((el, idx) => {
+      const warm = () => preloadSrc(resolveFullSrc(el));
+      el.addEventListener('pointerenter', warm, { once: true, passive: true });
+      el.addEventListener('focusin', warm, { once: true });
       el.addEventListener('click', (e) => {
         e.preventDefault();
         openLightbox(idx);

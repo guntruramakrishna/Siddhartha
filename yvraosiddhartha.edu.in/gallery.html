@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Campus photo gallery of Y.V. Rao Siddhartha College of Education: Alumni meets, seminars, classroom activities, and celebrations." />
   <title>Photo Gallery | Y.V. Rao Siddhartha College of Education</title>
-  <link rel="stylesheet" href="css/redesign.css?v=7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="images/thumbnails/yv/IMG_4728.webp" type="image/webp" />
+  <link rel="stylesheet" href="css/redesign.css?v=8" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -43,7 +46,7 @@
     <div class="container header-inner">
       <a class="brand-lockup" href="index.html">
         <div class="brand-crest">
-          <img src="images/logo000001.png" alt="Y.V. Rao Siddhartha College of Education Crest" />
+          <img decoding="async" src="images/logo000001.png" alt="Y.V. Rao Siddhartha College of Education Crest" />
         </div>
         <div class="brand-text">
           <span class="brand-name">Y.V. Rao Siddhartha College of Education</span>
@@ -106,7 +109,10 @@
           </p>
         </div>
         <div class="page-banner-thumb">
-          <img src="images/thumbnails/yv/IMG_4728.JPG" alt="Students assembled on campus grounds" />
+          <picture>
+            <source srcset="images/thumbnails/yv/IMG_4728.webp" type="image/webp" />
+            <img fetchpriority="high" decoding="async" src="images/thumbnails/yv/IMG_4728.JPG" width="480" height="270" alt="Students assembled on campus grounds" />
+          </picture>
         </div>
       </div>
     </section>
@@ -114,39 +120,39 @@
     <section class="section">
       <div class="container">
         <div class="gallery-grid">
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4728.JPG" data-lightbox-title="Campus Event"><img loading="lazy" src="images/thumbnails/yv/IMG_4728.JPG" alt="Campus event photograph 1" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4730.JPG" data-lightbox-title="Campus Event"><img loading="lazy" src="images/thumbnails/yv/IMG_4730.JPG" alt="Campus event photograph 2" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4731.JPG" data-lightbox-title="Campus Event"><img loading="lazy" src="images/thumbnails/yv/IMG_4731.JPG" alt="Campus event photograph 3" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4732.JPG" data-lightbox-title="Campus Event"><img loading="lazy" src="images/thumbnails/yv/IMG_4732.JPG" alt="Campus event photograph 4" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/thumbnails/yv/IMG_4733.JPG" data-lightbox-title="Classroom &amp; Campus Session"><img loading="lazy" src="images/thumbnails/yv/IMG_4733.JPG" alt="Campus session photograph 5" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4735.JPG" data-lightbox-title="Campus Event"><img loading="lazy" src="images/thumbnails/yv/IMG_4735.JPG" alt="Campus event photograph 6" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/2nd%20Alumni%20meet.jpg" data-lightbox-title="2nd Alumni Meet"><img loading="lazy" src="images/thumbnails/yv/2nd%20Alumni%20meet.jpg" alt="2nd Alumni Meet" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/Alumni%20Meet.jpg" data-lightbox-title="Alumni Meet"><img loading="lazy" src="images/thumbnails/yv/Alumni%20Meet.jpg" alt="Alumni Meet" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_5978.JPG" data-lightbox-title="College Celebration"><img loading="lazy" src="images/thumbnails/yv/DSC_5978.JPG" alt="College celebration 1" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6010.JPG" data-lightbox-title="College Celebration"><img loading="lazy" src="images/thumbnails/yv/DSC_6010.JPG" alt="College celebration 2" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6029.JPG" data-lightbox-title="College Celebration"><img loading="lazy" src="images/thumbnails/yv/DSC_6029.JPG" alt="College celebration 3" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6048.JPG" data-lightbox-title="College Celebration"><img loading="lazy" src="images/thumbnails/yv/DSC_6048.JPG" alt="College celebration 4" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6061.JPG" data-lightbox-title="College Celebration"><img loading="lazy" src="images/thumbnails/yv/DSC_6061.JPG" alt="College celebration 5" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6083.JPG" data-lightbox-title="College Celebration"><img loading="lazy" src="images/thumbnails/yv/DSC_6083.JPG" alt="College celebration 6" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6137.JPG" data-lightbox-title="College Celebration"><img loading="lazy" src="images/thumbnails/yv/DSC_6137.JPG" alt="College celebration 7" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0065.JPG" data-lightbox-title="Academic Activity"><img loading="lazy" src="images/thumbnails/yv/DSC_0065.JPG" alt="Academic activity 1" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0066.JPG" data-lightbox-title="Academic Activity"><img loading="lazy" src="images/thumbnails/yv/DSC_0066.JPG" alt="Academic activity 2" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0227.JPG" data-lightbox-title="Academic Activity"><img loading="lazy" src="images/thumbnails/yv/DSC_0227.JPG" alt="Academic activity 3" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/thumbnails/yv/DSC_7305%20copy.jpg" data-lightbox-title="Campus Group Photo"><img loading="lazy" src="images/thumbnails/yv/DSC_7305%20copy.jpg" alt="Campus group photo" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6592.JPG" data-lightbox-title="Seminar &amp; Gathering"><img loading="lazy" src="images/thumbnails/yv/DSC_6592.JPG" alt="Seminar photograph 1" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6600.JPG" data-lightbox-title="Seminar &amp; Gathering"><img loading="lazy" src="images/thumbnails/yv/DSC_6600.JPG" alt="Seminar photograph 2" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6597.JPG" data-lightbox-title="Seminar &amp; Gathering"><img loading="lazy" src="images/thumbnails/yv/DSC_6597.JPG" alt="Seminar photograph 3" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/thumbnails/yv/DSC_0016.JPG" data-lightbox-title="Campus Programme"><img loading="lazy" src="images/thumbnails/yv/DSC_0016.JPG" alt="Campus programme 1" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0022.JPG" data-lightbox-title="Campus Programme"><img loading="lazy" src="images/thumbnails/yv/DSC_0022.JPG" alt="Campus programme 2" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/CSC_0175.JPG" data-lightbox-title="Student Activities"><img loading="lazy" src="images/thumbnails/yv/CSC_0175.JPG" alt="Student activities 1" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0200.JPG" data-lightbox-title="Student Activities"><img loading="lazy" src="images/thumbnails/yv/DSC_0200.JPG" alt="Student activities 2" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0247.JPG" data-lightbox-title="Student Activities"><img loading="lazy" src="images/thumbnails/yv/DSC_0247.JPG" alt="Student activities 3" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0234.JPG" data-lightbox-title="Student Activities"><img loading="lazy" src="images/thumbnails/yv/DSC_0234.JPG" alt="Student activities 4" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/20140122_141622.jpg" data-lightbox-title="Campus Event"><img loading="lazy" src="images/thumbnails/yv/20140122_141622.jpg" alt="Campus event photo 7" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/20140122_154803.jpg" data-lightbox-title="Campus Event"><img loading="lazy" src="images/thumbnails/yv/20140122_154803.jpg" alt="Campus event photo 8" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/thumbnails/yv/DSC_0414.JPG" data-lightbox-title="Annual Function"><img loading="lazy" src="images/thumbnails/yv/DSC_0414.JPG" alt="Annual function 1" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0442.JPG" data-lightbox-title="Annual Function"><img loading="lazy" src="images/thumbnails/yv/DSC_0442.JPG" alt="Annual function 2" /></button>
-          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0453.JPG" data-lightbox-title="Annual Function"><img loading="lazy" src="images/thumbnails/yv/DSC_0453.JPG" alt="Annual function 3" /></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4728.JPG" data-lightbox-webp="images/gal/IMG_4728.webp" data-lightbox-title="Campus Event"><picture><source srcset="images/thumbnails/yv/IMG_4728.webp" type="image/webp" /><img decoding="async" src="images/thumbnails/yv/IMG_4728.JPG" width="480" height="270" alt="Campus event photograph 1" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4730.JPG" data-lightbox-webp="images/gal/IMG_4730.webp" data-lightbox-title="Campus Event"><picture><source srcset="images/thumbnails/yv/IMG_4730.webp" type="image/webp" /><img decoding="async" src="images/thumbnails/yv/IMG_4730.JPG" width="480" height="270" alt="Campus event photograph 2" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4731.JPG" data-lightbox-webp="images/gal/IMG_4731.webp" data-lightbox-title="Campus Event"><picture><source srcset="images/thumbnails/yv/IMG_4731.webp" type="image/webp" /><img decoding="async" src="images/thumbnails/yv/IMG_4731.JPG" width="480" height="270" alt="Campus event photograph 3" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4732.JPG" data-lightbox-webp="images/gal/IMG_4732.webp" data-lightbox-title="Campus Event"><picture><source srcset="images/thumbnails/yv/IMG_4732.webp" type="image/webp" /><img decoding="async" src="images/thumbnails/yv/IMG_4732.JPG" width="480" height="270" alt="Campus event photograph 4" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4733.JPG" data-lightbox-webp="images/gal/IMG_4733.webp" data-lightbox-title="Classroom &amp; Campus Session"><picture><source srcset="images/thumbnails/yv/IMG_4733.webp" type="image/webp" /><img decoding="async" src="images/thumbnails/yv/IMG_4733.JPG" width="480" height="270" alt="Campus session photograph 5" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/IMG_4735.JPG" data-lightbox-webp="images/gal/IMG_4735.webp" data-lightbox-title="Campus Event"><picture><source srcset="images/thumbnails/yv/IMG_4735.webp" type="image/webp" /><img decoding="async" src="images/thumbnails/yv/IMG_4735.JPG" width="480" height="270" alt="Campus event photograph 6" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/2nd%20Alumni%20meet.jpg" data-lightbox-webp="images/gal/2nd%20Alumni%20meet.webp" data-lightbox-title="2nd Alumni Meet"><picture><source srcset="images/thumbnails/yv/2nd%20Alumni%20meet.webp" type="image/webp" /><img decoding="async" src="images/thumbnails/yv/2nd%20Alumni%20meet.jpg" width="480" height="314" alt="2nd Alumni Meet" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/Alumni%20Meet.jpg" data-lightbox-webp="images/gal/Alumni%20Meet.webp" data-lightbox-title="Alumni Meet"><picture><source srcset="images/thumbnails/yv/Alumni%20Meet.webp" type="image/webp" /><img decoding="async" src="images/thumbnails/yv/Alumni%20Meet.jpg" width="480" height="312" alt="Alumni Meet" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_5978.JPG" data-lightbox-webp="images/gal/DSC_5978.webp" data-lightbox-title="College Celebration"><picture><source srcset="images/thumbnails/yv/DSC_5978.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_5978.JPG" width="480" height="319" alt="College celebration 1" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6010.JPG" data-lightbox-webp="images/gal/DSC_6010.webp" data-lightbox-title="College Celebration"><picture><source srcset="images/thumbnails/yv/DSC_6010.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6010.JPG" width="480" height="319" alt="College celebration 2" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6029.JPG" data-lightbox-webp="images/gal/DSC_6029.webp" data-lightbox-title="College Celebration"><picture><source srcset="images/thumbnails/yv/DSC_6029.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6029.JPG" width="480" height="319" alt="College celebration 3" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6048.JPG" data-lightbox-webp="images/gal/DSC_6048.webp" data-lightbox-title="College Celebration"><picture><source srcset="images/thumbnails/yv/DSC_6048.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6048.JPG" width="480" height="319" alt="College celebration 4" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6061.JPG" data-lightbox-webp="images/gal/DSC_6061.webp" data-lightbox-title="College Celebration"><picture><source srcset="images/thumbnails/yv/DSC_6061.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6061.JPG" width="480" height="319" alt="College celebration 5" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6083.JPG" data-lightbox-webp="images/gal/DSC_6083.webp" data-lightbox-title="College Celebration"><picture><source srcset="images/thumbnails/yv/DSC_6083.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6083.JPG" width="480" height="319" alt="College celebration 6" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6137.JPG" data-lightbox-webp="images/gal/DSC_6137.webp" data-lightbox-title="College Celebration"><picture><source srcset="images/thumbnails/yv/DSC_6137.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6137.JPG" width="480" height="319" alt="College celebration 7" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0065.JPG" data-lightbox-webp="images/gal/DSC_0065.webp" data-lightbox-title="Academic Activity"><picture><source srcset="images/thumbnails/yv/DSC_0065.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0065.JPG" width="480" height="319" alt="Academic activity 1" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0066.JPG" data-lightbox-webp="images/gal/DSC_0066.webp" data-lightbox-title="Academic Activity"><picture><source srcset="images/thumbnails/yv/DSC_0066.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0066.JPG" width="480" height="319" alt="Academic activity 2" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0227.JPG" data-lightbox-webp="images/gal/DSC_0227.webp" data-lightbox-title="Academic Activity"><picture><source srcset="images/thumbnails/yv/DSC_0227.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0227.JPG" width="480" height="319" alt="Academic activity 3" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_7305%20copy.jpg" data-lightbox-webp="images/gal/DSC_7305%20copy.webp" data-lightbox-title="Campus Group Photo"><picture><source srcset="images/thumbnails/yv/DSC_7305%20copy.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_7305%20copy.jpg" width="480" height="319" alt="Campus group photo" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6592.JPG" data-lightbox-webp="images/gal/DSC_6592.webp" data-lightbox-title="Seminar &amp; Gathering"><picture><source srcset="images/thumbnails/yv/DSC_6592.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6592.JPG" width="480" height="319" alt="Seminar photograph 1" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6600.JPG" data-lightbox-webp="images/gal/DSC_6600.webp" data-lightbox-title="Seminar &amp; Gathering"><picture><source srcset="images/thumbnails/yv/DSC_6600.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6600.JPG" width="480" height="319" alt="Seminar photograph 2" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_6597.JPG" data-lightbox-webp="images/gal/DSC_6597.webp" data-lightbox-title="Seminar &amp; Gathering"><picture><source srcset="images/thumbnails/yv/DSC_6597.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_6597.JPG" width="480" height="319" alt="Seminar photograph 3" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0016.JPG" data-lightbox-webp="images/gal/DSC_0016.webp" data-lightbox-title="Campus Programme"><picture><source srcset="images/thumbnails/yv/DSC_0016.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0016.JPG" width="480" height="319" alt="Campus programme 1" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0022.JPG" data-lightbox-webp="images/gal/DSC_0022.webp" data-lightbox-title="Campus Programme"><picture><source srcset="images/thumbnails/yv/DSC_0022.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0022.JPG" width="480" height="319" alt="Campus programme 2" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/CSC_0175.JPG" data-lightbox-webp="images/gal/CSC_0175.webp" data-lightbox-title="Student Activities"><picture><source srcset="images/thumbnails/yv/CSC_0175.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/CSC_0175.JPG" width="480" height="319" alt="Student activities 1" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0200.JPG" data-lightbox-webp="images/gal/DSC_0200.webp" data-lightbox-title="Student Activities"><picture><source srcset="images/thumbnails/yv/DSC_0200.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0200.JPG" width="480" height="319" alt="Student activities 2" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0247.JPG" data-lightbox-webp="images/gal/DSC_0247.webp" data-lightbox-title="Student Activities"><picture><source srcset="images/thumbnails/yv/DSC_0247.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0247.JPG" width="480" height="319" alt="Student activities 3" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0234.JPG" data-lightbox-webp="images/gal/DSC_0234.webp" data-lightbox-title="Student Activities"><picture><source srcset="images/thumbnails/yv/DSC_0234.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0234.JPG" width="480" height="319" alt="Student activities 4" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/20140122_141622.jpg" data-lightbox-webp="images/gal/20140122_141622.webp" data-lightbox-title="Campus Event"><picture><source srcset="images/thumbnails/yv/20140122_141622.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/20140122_141622.jpg" width="480" height="360" alt="Campus event photo 7" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/20140122_154803.jpg" data-lightbox-webp="images/gal/20140122_154803.webp" data-lightbox-title="Campus Event"><picture><source srcset="images/thumbnails/yv/20140122_154803.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/20140122_154803.jpg" width="480" height="360" alt="Campus event photo 8" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0414.JPG" data-lightbox-webp="images/gal/DSC_0414.webp" data-lightbox-title="Annual Function"><picture><source srcset="images/thumbnails/yv/DSC_0414.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0414.JPG" width="480" height="319" alt="Annual function 1" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0442.JPG" data-lightbox-webp="images/gal/DSC_0442.webp" data-lightbox-title="Annual Function"><picture><source srcset="images/thumbnails/yv/DSC_0442.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0442.JPG" width="480" height="319" alt="Annual function 2" /></picture></button>
+          <button class="gallery-item" type="button" data-lightbox-src="images/gal/DSC_0453.JPG" data-lightbox-webp="images/gal/DSC_0453.webp" data-lightbox-title="Annual Function"><picture><source srcset="images/thumbnails/yv/DSC_0453.webp" type="image/webp" /><img loading="lazy" fetchpriority="low" decoding="async" src="images/thumbnails/yv/DSC_0453.JPG" width="480" height="319" alt="Annual function 3" /></picture></button>
         </div>
       </div>
     </section>
@@ -158,7 +164,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="brand-lockup" style="color:#fff;">
-            <div class="brand-crest"><img src="images/logo000001.png" alt="College Crest" /></div>
+            <div class="brand-crest"><img loading="lazy" decoding="async" src="images/logo000001.png" alt="College Crest" /></div>
             <div class="brand-text">
               <span class="brand-name">Y.V. Rao Siddhartha College of Education</span>
               <span class="brand-sub">Kanuru, Vijayawada &ndash; 520007, Andhra Pradesh</span>
@@ -204,6 +210,7 @@
 
       <div class="footer-bottom">
         <span>&copy; Y.V. Rao Siddhartha College of Education, Vijayawada. All Rights Reserved.</span>
+        <span>Powered by <strong style="color:#fff;font-weight:600;">SAB IT SERVICES</strong></span>
         <span><a href="disclosure.html">NCTE Compliance</a> &bull; <a href="contact.html">Contact Office</a></span>
       </div>
     </div>
@@ -242,6 +249,6 @@
   </div>
 
   <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">&#8593;</button>
-  <script src="js/site.js?v=7"></script>
+  <script src="js/site.js?v=8"></script>
 </body>
 </html>
