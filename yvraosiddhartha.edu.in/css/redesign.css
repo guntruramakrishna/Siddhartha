@@ -1937,7 +1937,20 @@ ul, ol {
   .page-banner-grid,
   .split-feature,
   .disclosure-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-dynamic-grid > *,
+  .showcase-panel > *,
+  .page-banner-grid > *,
+  .split-feature > *,
+  .disclosure-layout > *,
+  .grid-2 > *,
+  .disclosure-block,
+  .card,
+  .table-wrap {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .page-banner-thumb {
@@ -1957,7 +1970,7 @@ ul, ol {
 
   .lab-card,
   .profile-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2130,11 +2143,11 @@ ul, ol {
   .grid-3,
   .grid-4,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .faculty-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .faculty-card {
@@ -2561,13 +2574,21 @@ ul, ol {
   /* Sticky horizontal Disclosure TOC on tablet/mobile */
   .disclosure-toc {
     position: sticky;
-    top: 88px;
+    top: 86px;
     z-index: 40;
-    padding: 0.75rem;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.7rem 0.75rem;
     box-shadow: var(--shadow-sm);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     background: rgba(255, 255, 255, 0.94);
+  }
+
+  .disclosure-block {
+    scroll-margin-top: 150px;
   }
 
   .disclosure-toc h2 {
@@ -2612,7 +2633,59 @@ ul, ol {
 
 @media (max-width: 680px) {
   .disclosure-toc {
-    top: 72px;
+    top: 76px;
+  }
+
+  .disclosure-block h2 {
+    font-size: 1.25rem;
+  }
+
+  .disclosure-block .btn {
+    width: 100%;
+  }
+
+  .table-wrap {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table th[style] {
+    width: auto !important;
+  }
+
+  .data-table-kv,
+  .data-table-kv tbody,
+  .data-table-kv tr,
+  .data-table-kv th,
+  .data-table-kv td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .data-table-kv tr {
+    padding: 0.78rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table-kv tr:last-child {
+    border-bottom: 0;
+  }
+
+  .data-table-kv th {
+    padding: 0 0 0.22rem;
+    border: 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sapphire);
+  }
+
+  .data-table-kv td {
+    padding: 0;
+    border: 0;
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
   }
 
   .showcase-kpis {

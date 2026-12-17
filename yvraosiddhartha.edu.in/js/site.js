@@ -340,7 +340,15 @@
     });
   }
 
-  /* 5c. Dynamic Pass-Rate Progress Bars in Result Tables */
+  /* 5c. Dynamic Pass-Rate Progress Bars & Responsive Key-Value Tables */
+  document.querySelectorAll('.data-table').forEach((table) => {
+    if (table.querySelector('thead')) return;
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    if (rows.length && rows.every((r) => r.children.length === 2 && r.children[0].tagName === 'TH')) {
+      table.classList.add('data-table-kv');
+    }
+  });
+
   const passMeters = [];
   document.querySelectorAll('.data-table td .badge-success').forEach((badge) => {
     const raw = (badge.textContent || '').trim();
