@@ -67,6 +67,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -251,9 +252,10 @@ ul, ol {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  min-height: 82px;
-  padding: 0.4rem 0;
+  gap: clamp(0.65rem, 1.1vw, 1.25rem);
+  min-height: 106px;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
 }
 
 .brand-lockup {
@@ -265,10 +267,10 @@ ul, ol {
 }
 
 .brand-crest {
-  width: 60px;
-  height: 60px;
+  width: 92px;
+  height: 92px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 18px;
   background: #ffffff;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
@@ -279,8 +281,8 @@ ul, ol {
 .brand-crest img {
   position: absolute;
   left: -1px;
-  top: -10px;
-  height: 74px;
+  top: -15px;
+  height: 113px;
   width: auto;
   max-width: none;
 }
@@ -294,7 +296,7 @@ ul, ol {
 .brand-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.08rem, 1.35vw, 1.48rem);
+  font-size: clamp(0.95rem, 1.12vw, 1.28rem);
   color: var(--ink);
   white-space: nowrap;
 }
@@ -314,6 +316,7 @@ ul, ol {
   align-items: center;
   justify-content: center;
   flex: 1;
+  min-width: 0;
 }
 
 .nav-list {
@@ -321,7 +324,7 @@ ul, ol {
   align-items: center;
   justify-content: center;
   list-style: none;
-  gap: clamp(0.2rem, 0.7vw, 0.75rem);
+  gap: clamp(0.12rem, 0.42vw, 0.55rem);
 }
 
 .nav-item {
@@ -332,8 +335,8 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.52rem clamp(0.55rem, 0.78vw, 0.92rem);
-  font-size: 0.9rem;
+  padding: 0.48rem clamp(0.45rem, 0.58vw, 0.78rem);
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-muted);
   border-radius: 999px;
@@ -404,15 +407,15 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   height: 40px;
-  padding: 0 0.95rem;
+  padding: 0 0.78rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-muted);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition);
@@ -1497,8 +1500,9 @@ ul, ol {
 
 .profile-card {
   display: grid;
-  grid-template-columns: 270px 1fr;
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: 2.25rem;
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1507,6 +1511,7 @@ ul, ol {
 }
 
 .profile-portrait {
+  align-self: center;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -1520,19 +1525,38 @@ ul, ol {
 }
 
 .profile-caption {
-  padding: 0.85rem 1rem;
+  padding: 1rem 1.1rem;
   background: var(--slate-dark);
   color: #fff;
 }
 
+.profile-caption strong {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  margin-bottom: 0.3rem;
+}
+
 .profile-caption span {
-  font-size: 0.8rem;
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--amber-bright);
+}
+
+.profile-card p,
+.lab-card-body > p,
+.disclosure-block > p,
+.showcase-panel > div > p,
+.grid-2 .card > p {
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .disclosure-layout {
   display: grid;
-  grid-template-columns: 250px 1fr;
+  grid-template-columns: 250px minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
 }
@@ -1880,8 +1904,10 @@ ul, ol {
     top: 100%;
     left: 0;
     right: 0;
-    height: calc(100vh - 82px);
-    height: calc(100dvh - 82px);
+    max-width: 100%;
+    overflow-x: hidden;
+    height: calc(100vh - 106px);
+    height: calc(100dvh - 106px);
     background: var(--surface);
     flex-direction: column;
     align-items: stretch;
@@ -1980,13 +2006,13 @@ ul, ol {
   }
 
   .header-inner {
-    min-height: 68px;
+    min-height: 84px;
     gap: 0.65rem;
   }
 
   .primary-nav {
-    height: calc(100vh - 68px);
-    height: calc(100dvh - 68px);
+    height: calc(100vh - 84px);
+    height: calc(100dvh - 84px);
   }
 
   .brand-lockup {
@@ -2000,14 +2026,15 @@ ul, ol {
   }
 
   .brand-crest {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
   }
 
   .brand-crest img {
-    top: -7px;
-    height: 54px;
+    left: -1px;
+    top: -11px;
+    height: 84px;
   }
 
   .brand-name {
@@ -2151,7 +2178,7 @@ ul, ol {
   }
 
   .faculty-card {
-    grid-template-columns: 82px 1fr;
+    grid-template-columns: 82px minmax(0, 1fr);
     gap: 0.85rem;
     padding: 0.95rem;
   }
@@ -2437,6 +2464,12 @@ ul, ol {
   margin-left: 0.25rem;
 }
 
+@media (max-width: 1380px) {
+  .search-kbd {
+    display: none;
+  }
+}
+
 @media (max-width: 680px) {
   .search-kbd {
     display: none;
@@ -2574,7 +2607,7 @@ ul, ol {
   /* Sticky horizontal Disclosure TOC on tablet/mobile */
   .disclosure-toc {
     position: sticky;
-    top: 86px;
+    top: 112px;
     z-index: 40;
     width: 100%;
     max-width: 100%;
@@ -2632,8 +2665,17 @@ ul, ol {
 }
 
 @media (max-width: 680px) {
+  .profile-card p,
+  .lab-card-body > p,
+  .disclosure-block > p,
+  .showcase-panel > div > p,
+  .grid-2 .card > p {
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
   .disclosure-toc {
-    top: 76px;
+    top: 90px;
   }
 
   .disclosure-block h2 {

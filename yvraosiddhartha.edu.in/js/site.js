@@ -672,13 +672,13 @@
     { title: 'About College & Heritage (Est. 1983/1984)', url: 'about-college.html', desc: 'Siddhartha Academy history, inauguration by Prof. K. Rama Mohan Rao, Krishna University affiliation.' },
     { title: "Principal's Profile - Dr. S. Seshasree", url: 'principal.html', desc: 'Biography, 31+ years of teaching & research experience, Krishna University Board of Studies, publications.' },
     { title: 'Mandatory Disclosures (NCTE & Governance)', url: 'disclosure.html', desc: 'Institution address, Board of Governors, B.Ed. intake (100 seats), fee structure, eligibility, and facilities.' },
-    { title: 'Faculty & Staff Directory (30 Members)', url: 'faculty.html', desc: 'Principal, B.Ed. faculty, M.Ed. faculty, and administrative/support staff profiles.' },
+    { title: 'Faculty & Staff Directory (13 Members)', url: 'faculty.html', desc: 'Principal, B.Ed. faculty, and administrative/support staff profiles.' },
     { title: 'Campus Infrastructure & Laboratories', url: 'laboratories.html', desc: 'Computer lab, Library (8,221+ books), Educational Technology, Biological & Physical Science, Language, Social Studies, SUPW, Maths labs & Playground.' },
     { title: 'Photo Gallery', url: 'gallery.html', desc: 'Campus events, alumni meets, academic activities, and student cohorts.' },
     { title: 'University Examination Results', url: 'results.html', desc: 'Year-wise B.Ed. results table (94%-99% pass rate, 100% practicals) and Gold Medalists.' },
     { title: 'Students Data & NCTE Information', url: 'studentslist.html', desc: 'B.Ed. 2021-22, 2022-23, 2023-24 student lists (PDF) and NCTE official portal link.' },
     { title: 'Downloads & Approvals', url: 'download.html', desc: 'NCTE recognition orders, Krishna University affiliation letters, B.Ed./M.Ed. curriculum and academic calendars.' },
-    { title: 'Contact Us & Campus Map', url: 'contact.html', desc: 'Kanuru, Vijayawada - 520007, phone 0866-2583313 / 8074468544, email yvraosiddhartha@gmail.com, inquiry form.' }
+    { title: 'Contact Us & Campus Map', url: 'contact.html', desc: 'Door.No. 40-15/2-19, Fakirgudem, Nandamuri Road, M.G. Road, Vijayawada - 520010, phone 0866-2583313 / 8074468544, email yvraosiddhartha@gmail.com, inquiry form.' }
   ];
 
   const searchModal = document.querySelector('[data-search-modal]');
