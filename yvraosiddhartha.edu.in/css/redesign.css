@@ -2207,22 +2207,8 @@ ul, ol {
 }
 
 /* ==========================================================================
-   Dynamic Enhancements: Scroll Progress, Spotlight, Hero Progress & Motions
+   Dynamic Enhancements: Spotlight, Hero Entrance & Motions
    ========================================================================== */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 1200;
-  background: linear-gradient(90deg, var(--sapphire-bright), var(--amber-bright));
-  transform-origin: left center;
-  transform: scaleX(0);
-  pointer-events: none;
-  transition: transform 80ms linear;
-}
-
 .site-header {
   transition: background var(--transition), box-shadow var(--transition);
 }
@@ -2250,35 +2236,6 @@ ul, ol {
 
 .hero-dynamic-grid > *:nth-child(2) {
   animation-delay: 110ms;
-}
-
-.hero-stage-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.16);
-  z-index: 4;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-stage-progress-fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--amber-bright), #60A5FA);
-  transform-origin: left center;
-  animation: heroStageProgress 5s linear forwards;
-}
-
-[data-carousel].is-paused .hero-stage-progress-fill {
-  animation-play-state: paused;
-}
-
-@keyframes heroStageProgress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 .stage-overlay > div:first-child {
@@ -2478,7 +2435,6 @@ ul, ol {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-dynamic-grid > *,
-  .hero-stage-progress-fill,
   .showcase-panel.is-active .kpi-chip,
   .modal-backdrop.is-open .search-dialog,
   .modal-backdrop.is-open .lightbox-dialog {

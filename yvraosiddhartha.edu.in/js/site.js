@@ -5,20 +5,12 @@
 (function () {
   'use strict';
 
-  /* 0. Top Scroll Progress Bar & Header Scroll State */
-  const progressBar = document.createElement('div');
-  progressBar.className = 'scroll-progress';
-  progressBar.setAttribute('aria-hidden', 'true');
-  document.body.prepend(progressBar);
-
+  /* 0. Header Scroll State */
   const siteHeader = document.querySelector('.site-header');
   let scrollTicking = false;
   const updateScrollUI = () => {
     scrollTicking = false;
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-    progressBar.style.transform = `scaleX(${ratio})`;
     if (siteHeader) siteHeader.classList.toggle('is-scrolled', scrollTop > 24);
   };
   window.addEventListener(
@@ -121,24 +113,6 @@
     let index = 0;
     let timer = null;
 
-    let progressFill = null;
-    if (stageEl) {
-      const progTrack = document.createElement('div');
-      progTrack.className = 'hero-stage-progress';
-      progTrack.setAttribute('aria-hidden', 'true');
-      progressFill = document.createElement('div');
-      progressFill.className = 'hero-stage-progress-fill';
-      progTrack.appendChild(progressFill);
-      stageEl.appendChild(progTrack);
-    }
-
-    const restartProgress = () => {
-      if (!progressFill) return;
-      progressFill.style.animation = 'none';
-      void progressFill.offsetWidth;
-      progressFill.style.animation = '';
-    };
-
     const showSlide = (nextIdx, animateText = true) => {
       if (!slides.length) return;
       index = (nextIdx + slides.length) % slides.length;
@@ -161,7 +135,6 @@
       } else {
         updateCaption();
       }
-      restartProgress();
     };
 
     const stopTimer = () => {
